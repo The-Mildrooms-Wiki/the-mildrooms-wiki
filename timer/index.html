@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站建立时间计时器</title>
+    <link rel="stylesheet" href="https://github.backroomswiki.cn/Old_BHL/css/liminal-impact.css">
+    <style>
+        body {
+            --wght: bold;
+            text-align: center;
+            margin-top: 50px;
+            background: none;
+            font-family: Recursive, "Noto Serif SC", "Noto Serif TC", Consolas, monaco, monospace;
+            font-weight: bold;
+        }
+        .timer > * {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="timer" id="timer">
+        本站于2023年9月5日被建立。<br>
+        至今已存在了<span id="days">0</span>天<span id="hours">0</span>小时<span id="minutes">0</span>分钟<span id="seconds">0</span>秒。<br>
+        <span id="birthday"></span>
+        <span id="countdown">距离本站<span id="anniversaryNum">0</span>周年还有<span id="countdownDays">0</span>天<span id="countdownHours">0</span>小时<span id="countdownMinutes">0</span>分钟<span id="countdownSeconds">0</span>秒。</span>
+    </div>
+    <br><br>
+    <footer style="font-weight: normal;">
+        Copyright © 2023 - <span id="currentYear" style="font-weight: normal;"></span><br>
+        温室Wiki
+        <br><br>
+        <span style="font-family: var(--body-font); font-weight: bold;">CC BY-SA 3.0</span>
+    </footer>
+
+    <script>
+        const BASE_DATE = new Date('2023-09-05T00:00:00');
+        const BASE_YEAR = 2023;
+
+        const MS_PER_SECOND = 1000;
+        const MS_PER_MINUTE = MS_PER_SECOND * 60;
+        const MS_PER_HOUR = MS_PER_MINUTE * 60;
+        const MS_PER_DAY = MS_PER_HOUR * 24;
+
+        function getAnniversary(year) {
+            return new Date(year, 8, 5, 0, 0, 0); // 9月5日 00:00:00
+        }
+
+        function getCelebrationEnd(year) {
+            return new Date(year, 8, 6, 0, 0, 0); // 9月6日 00:00:00
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const elapsed = now - BASE_DATE;
+
+            document.getElementById('days').textContent = Math.floor(elapsed / MS_PER_DAY);
+            document.getElementById('hours').textContent = Math.floor((elapsed % MS_PER_DAY) / MS_PER_HOUR);
+            document.getElementById('minutes').textContent = Math.floor((elapsed % MS_PER_HOUR) / MS_PER_MINUTE);
+            document.getElementById('seconds').textContent = Math.floor((elapsed % MS_PER_MINUTE) / MS_PER_SECOND);
+
+            const thisYearAnniversary = getAnniversary(now.getFullYear());
+            const celebrationEnd = getCelebrationEnd(now.getFullYear());
+
+            let targetAnniversary;
+            let showBirthday = false;
+
+            if (now < thisYearAnniversary) {
+                targetAnniversary = thisYearAnniversary;
+            } else if (now < celebrationEnd) {
+                targetAnniversary = getAnniversary(now.getFullYear() + 1);
+                showBirthday = true;
+            } else {
+                targetAnniversary = getAnniversary(now.getFullYear() + 1);
+            }
+
+            const anniversaryNum = targetAnniversary.getFullYear() - BASE_YEAR;
+            const remaining = targetAnniversary - now;
+
+            document.getElementById('anniversaryNum').textContent = anniversaryNum;
+            document.getElementById('countdownDays').textContent = Math.floor(remaining / MS_PER_DAY);
+            document.getElementById('countdownHours').textContent = Math.floor((remaining % MS_PER_DAY) / MS_PER_HOUR);
+            document.getElementById('countdownMinutes').textContent = Math.floor((remaining % MS_PER_HOUR) / MS_PER_MINUTE);
+            document.getElementById('countdownSeconds').textContent = Math.floor((remaining % MS_PER_MINUTE) / MS_PER_SECOND);
+
+            document.getElementById('birthday').innerHTML = showBirthday ? '生日快乐，温室Wiki！<br>' : '';
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
