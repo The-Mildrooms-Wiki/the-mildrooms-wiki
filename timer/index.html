@@ -93,7 +93,13 @@
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
         function syncHeight() {
-            parent.postMessage({ type: 'timerHeight', height: document.body.scrollHeight }, '*');
+            const height = Math.max(
+                document.body.scrollHeight,
+                document.documentElement.scrollHeight,
+                document.body.offsetHeight,
+                document.documentElement.offsetHeight
+            ) + 10;
+            parent.postMessage({ type: 'timerHeight', height: height }, '*');
         }
         window.addEventListener('load', syncHeight);
         window.addEventListener('resize', syncHeight);
