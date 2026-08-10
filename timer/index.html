@@ -91,6 +91,13 @@
         updateTimer();
         setInterval(updateTimer, 1000);
         document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        function syncHeight() {
+            parent.postMessage({ type: 'timerHeight', height: document.body.scrollHeight }, '*');
+        }
+        window.addEventListener('load', syncHeight);
+        window.addEventListener('resize', syncHeight);
+        setInterval(syncHeight, 1000);
     </script>
 </body>
 </html>
